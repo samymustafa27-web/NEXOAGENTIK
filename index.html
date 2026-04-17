@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXOAGENTIK — Agentes de IA para tu Negocio</title>
+<meta name="description" content="Automatizamos cualquier proceso de tu negocio con Agentes de Inteligencia Artificial. Resultados en 30 días. Colombia y Latinoamérica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070B14;
+  --bg2: #0C1220;
+  --bg3: #111827;
+  --blue: #2563EB;
+  --blue2: #3B82F6;
+  --blue3: #60A5FA;
+  --cyan: #06B6D4;
+  --white: #F8FAFC;
+  --gray: #94A3B8;
+  --gray2: #64748B;
+  --border: rgba(255,255,255,0.08);
+  --card: rgba(255,255,255,0.03);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(7,11,20,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:32px;height:32px}
+.logo-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;color:var(--white);letter-spacing:-0.5px}
+.logo-name em{color:var(--blue2);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:14px;font-weight:400;padding:8px 14px;border-radius:8px;transition:all .2s}
+.nav-links a:hover{color:var(--white);background:rgba(255,255,255,0.06)}
+.nav-cta{background:var(--blue)!important;color:var(--white)!important;font-weight:500!important;padding:8px 20px!important;border-radius:8px!important}
+.nav-cta:hover{background:#1D4ED8!important;transform:translateY(-1px)}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,0.05);border-radius:6px;padding:3px;margin-left:8px}
+.lang button{background:none;border:none;color:var(--gray);font-size:12px;font-weight:500;padding:4px 8px;border-radius:4px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.lang button.on{background:var(--blue);color:#fff}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero-noise{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(37,99,235,0.12) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(6,182,212,0.08) 0%,transparent 50%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:80px 80px;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:900px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.25);border-radius:100px;padding:6px 16px;font-size:13px;color:var(--blue3);font-weight:500;margin-bottom:28px}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(36px,5.5vw,68px);font-weight:800;line-height:1.08;letter-spacing:-2.5px;margin-bottom:20px}
+h1 .hi{color:var(--blue2)}
+h1 .lo{color:rgba(255,255,255,0.5);font-weight:400}
+.hero-sub{font-size:clamp(16px,1.8vw,19px);color:var(--gray);font-weight:400;max-width:580px;margin:0 auto 40px;line-height:1.75}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:64px}
+.btn-a{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;padding:14px 28px;border-radius:10px;text-decoration:none;transition:all .25s;border:1px solid transparent}
+.btn-a:hover{background:#1D4ED8;transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,99,235,0.35)}
+.btn-b{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--white);font-weight:500;font-size:15px;padding:13px 28px;border-radius:10px;text-decoration:none;transition:all .25s;border:1px solid rgba(255,255,255,0.15)}
+.btn-b:hover{border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.05)}
+.trust-bar{display:flex;align-items:center;gap:32px;justify-content:center;flex-wrap:wrap;padding:24px 32px;background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:16px;max-width:700px;margin:0 auto}
+.trust-item{text-align:center}
+.trust-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:var(--white);letter-spacing:-1px;line-height:1}
+.trust-num em{color:var(--blue2);font-style:normal}
+.trust-label{font-size:12px;color:var(--gray2);margin-top:4px;font-weight:400}
+.trust-div{width:1px;height:40px;background:var(--border)}
+
+/* ── SECTIONS ── */
+section{padding:96px 5%}
+.sec-tag{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue2);margin-bottom:12px}
+.sec-h{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:14px}
+.sec-h span{color:var(--blue2)}
+.sec-p{color:var(--gray);font-size:17px;font-weight:400;line-height:1.75;max-width:540px}
+.tc{text-align:center}
+.tc .sec-p{margin:0 auto}
+
+/* ── PROBLEMA ── */
+#problema{background:var(--bg2)}
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:56px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.prob-row{display:grid;grid-template-columns:1fr 1fr}
+.prob-cell{padding:28px;background:var(--card)}
+.prob-cell.bad{background:rgba(239,68,68,0.04)}
+.prob-cell.good{background:rgba(37,99,235,0.06)}
+.prob-head{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.prob-head.r{color:#F87171}
+.prob-head.g{color:var(--blue2)}
+.prob-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;font-size:14px;color:rgba(255,255,255,0.75);line-height:1.5}
+.prob-item .ic{font-size:16px;flex-shrink:0;margin-top:1px}
+
+/* ── SERVICIOS ── */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:56px}
+.svc-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:32px;transition:all .3s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue2),transparent);opacity:0;transition:opacity .3s}
+.svc-card:hover{border-color:rgba(37,99,235,0.3);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.25)}
+.svc-card:hover::before{opacity:1}
+.svc-ic{width:48px;height:48px;border-radius:12px;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px}
+.svc-card h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:700;margin-bottom:10px;letter-spacing:-0.3px}
+.svc-card p{color:var(--gray);font-size:14px;line-height:1.7}
+
+/* ── PROCESO ── */
+#proceso{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:56px;position:relative}
+.steps::before{content:'';position:absolute;top:28px;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(37,99,235,0.3),rgba(37,99,235,0.3),transparent)}
+.step{text-align:center;padding:0 16px;position:relative;z-index:1}
+.step-n{width:56px;height:56px;border-radius:50%;background:var(--bg2);border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:var(--blue2)}
+.step h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px}
+.step p{color:var(--gray);font-size:13px;line-height:1.65}
+
+/* ── PROYECTOS ── */
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:4px;width:fit-content;margin:40px 0 32px;flex-wrap:wrap}
+.tab{background:none;border:none;color:var(--gray);font-size:13px;font-weight:500;padding:8px 18px;border-radius:7px;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;white-space:nowrap}
+.tab.on{background:var(--blue);color:#fff}
+.tab:hover:not(.on){color:var(--white);background:rgba(255,255,255,0.05)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.proj{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;transition:all .3s;cursor:default}
+.proj:hover{border-color:rgba(37,99,235,0.25);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+.proj-sector{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);background:rgba(6,182,212,0.08);padding:4px 10px;border-radius:20px;margin-bottom:14px}
+.proj h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px;letter-spacing:-0.2px;line-height:1.3}
+.proj p{color:var(--gray);font-size:13px;line-height:1.65;margin-bottom:16px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;color:var(--gray2);background:rgba(255,255,255,0.04);border:1px solid var(--border);padding:3px 10px;border-radius:20px}
+.hidden{display:none}
+
+/* ── SECTORES ── */
+#sectores{background:var(--bg2)}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:56px}
+.sec-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 16px;text-align:center;transition:all .25s}
+.sec-item:hover{border-color:rgba(37,99,235,0.25);background:rgba(37,99,235,0.05);transform:translateY(-2px)}
+.sec-item .ic{font-size:26px;margin-bottom:10px}
+.sec-item h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,0.85)}
+
+/* ── POR QUÉ ── */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:56px}
+.why-items{display:flex;flex-direction:column;gap:24px}
+.why-item{display:flex;gap:16px}
+.why-chk{width:40px;height:40px;border-radius:50%;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--blue2);font-size:14px;margin-top:2px}
+.why-item h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;margin-bottom:6px;letter-spacing:-0.2px}
+.why-item p{color:var(--gray);font-size:14px;line-height:1.65}
+.why-visual{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.metric{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:10px}
+.metric-l{display:flex;align-items:center;gap:12px}
+.metric-ic{width:36px;height:36px;border-radius:8px;background:rgba(37,99,235,0.1);display:flex;align-items:center;justify-content:center;font-size:16px}
+.metric-name{font-size:14px;font-weight:500}
+.metric-sub{font-size:12px;color:var(--gray2)}
+.metric-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:var(--blue2)}
+.metric-val.g{color:#34D399}
+
+/* ── CTA ── */
+#cta{text-align:center;background:var(--bg2)}
+.cta-box{background:linear-gradient(135deg,rgba(37,99,235,0.12),rgba(6,182,212,0.06));border:1px solid rgba(37,99,235,0.2);border-radius:24px;padding:72px 40px;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(37,99,235,0.15),transparent 70%);pointer-events:none}
+.cta-box h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-1.5px;margin-bottom:16px;position:relative}
+.cta-box p{color:var(--gray);font-size:18px;margin-bottom:36px;position:relative}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-wa{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;font-weight:600;font-size:15px;padding:14px 28px;border-radius:10px;text-decoration:none;transition:all .25s}
+.btn-wa:hover{background:#1EBF5A;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,0.3)}
+
+/* ── CONTACTO ── */
+#contacto{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;margin-top:56px;align-items:start}
+.contact-items{display:flex;flex-direction:column;gap:24px}
+.c-item{display:flex;gap:14px}
+.c-ic{width:42px;height:42px;border-radius:10px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.c-item h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px}
+.c-item p,.c-item a{color:var(--gray);font-size:14px;text-decoration:none;transition:color .2s}
+.c-item a:hover{color:var(--blue2)}
+.form{display:flex;flex-direction:column;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:12px;color:var(--gray2);font-weight:500;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+input,select,textarea{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:12px 14px;color:var(--white);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border .2s}
+input:focus,select:focus,textarea:focus{border-color:rgba(37,99,235,0.4)}
+select option{background:var(--bg3)}
+textarea{resize:vertical;min-height:110px}
+.submit{width:100%;background:var(--blue);color:#fff;border:none;font-weight:600;font-size:15px;padding:14px;border-radius:10px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .25s;margin-top:4px}
+.submit:hover{background:#1D4ED8;transform:translateY(-1px)}
+
+/* ── FOOTER ── */
+footer{padding:32px 5%;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.f-logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:16px;letter-spacing:-0.5px}
+.f-logo em{color:var(--blue2);font-style:normal}
+footer p{color:var(--gray2);font-size:13px}
+.f-links{display:flex;gap:20px}
+.f-links a{color:var(--gray2);text-decoration:none;font-size:13px;transition:color .2s}
+.f-links a:hover{color:var(--blue2)}
+
+/* ── ANIM ── */
+.fade{opacity:0;transform:translateY(24px);transition:all .65s ease}
+.fade.in{opacity:1;transform:translateY(0)}
+
+/* ── IDIOMA ── */
+body.en .es{display:none}
+body.en .en{display:block}
+body:not(.en) .en{display:none}
+body:not(.en) .es{display:block}
+span.es,span.en{display:inline}
+body.en span.es{display:none}
+body:not(.en) span.en{display:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .why-grid,.contact-grid{grid-template-columns:1fr}
+  .why-visual{display:none}
+  .prob-row{grid-template-columns:1fr}
+  .steps::before{display:none}
+  .form-row{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center}
+  .trust-div{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="5" fill="#3B82F6"/>
+      <circle cx="16" cy="16" r="8" stroke="#3B82F6" stroke-width=".8" opacity=".3"/>
+      <circle cx="5" cy="6" r="2.5" fill="#2563EB"/>
+      <circle cx="27" cy="6" r="2.5" fill="#2563EB"/>
+      <circle cx="5" cy="26" r="2.5" fill="#2563EB"/>
+      <circle cx="27" cy="26" r="2.5" fill="#2563EB"/>
+      <line x1="5" y1="6" x2="16" y2="16" stroke="#3B82F6" stroke-width=".8" opacity=".6"/>
+      <line x1="27" y1="6" x2="16" y2="16" stroke="#3B82F6" stroke-width=".8" opacity=".6"/>
+      <line x1="5" y1="26" x2="16" y2="16" stroke="#3B82F6" stroke-width=".8" opacity=".6"/>
+      <line x1="27" y1="26" x2="16" y2="16" stroke="#3B82F6" stroke-width=".8" opacity=".6"/>
+      <line x1="5" y1="6" x2="27" y2="6" stroke="#2563EB" stroke-width=".5" opacity=".3"/>
+      <line x1="5" y1="26" x2="27" y2="26" stroke="#2563EB" stroke-width=".5" opacity=".3"/>
+      <line x1="5" y1="6" x2="5" y2="26" stroke="#2563EB" stroke-width=".5" opacity=".3"/>
+      <line x1="27" y1="6" x2="27" y2="26" stroke="#2563EB" stroke-width=".5" opacity=".3"/>
+    </svg>
+    <span class="logo-name">NEXO<em>agentik</em>.com</span>
+  </a>
+  <div class="nav-links">
+    <a href="#servicios"><span class="es">Servicios</span><span class="en">Services</span></a>
+    <a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+    <a href="#sectores"><span class="es">Sectores</span><span class="en">Industries</span></a>
+    <a href="#porque"><span class="es">Nosotros</span><span class="en">About</span></a>
+    <a href="#contacto" class="nav-cta"><span class="es">Hablemos</span><span class="en">Let's talk</span></a>
+    <div class="lang">
+      <button class="on" onclick="setLang('es')">ES</button>
+      <button onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      <span class="es">Agentes de IA para negocios reales en Colombia</span>
+      <span class="en">AI Agents for real businesses in Colombia</span>
+    </div>
+    <h1>
+      <span class="es">Tu negocio trabaja<br><span class="hi">24/7 con IA</span><br><span class="lo">sin contratar más personal</span></span>
+      <span class="en">Your business works<br><span class="hi">24/7 with AI</span><br><span class="lo">without hiring more staff</span></span>
+    </h1>
+    <p class="hero-sub">
+      <span class="es">Construimos Agentes de Inteligencia Artificial a medida que automatizan tus procesos más costosos. Resultados reales en menos de 30 días.</span>
+      <span class="en">We build custom AI Agents that automate your most costly processes. Real results in less than 30 days.</span>
+    </p>
+    <div class="cta-row">
+      <a href="https://wa.me/573004305720?text=Hola%20NEXOAGENTIK%2C%20quiero%20automatizar%20mi%20negocio" class="btn-a" target="_blank">
+        <span class="es">💬 Agendar llamada gratuita</span>
+        <span class="en">💬 Schedule free call</span>
+      </a>
+      <a href="#proyectos" class="btn-b">
+        <span class="es">Ver proyectos →</span>
+        <span class="en">View projects →</span>
+      </a>
+    </div>
+    <div class="trust-bar">
+      <div class="trust-item">
+        <div class="trust-num">100<em>+</em></div>
+        <div class="trust-label"><span class="es">Proyectos desarrollados</span><span class="en">Projects built</span></div>
+      </div>
+      <div class="trust-div"></div>
+      <div class="trust-item">
+        <div class="trust-num">24<em>/7</em></div>
+        <div class="trust-label"><span class="es">Operación autónoma</span><span class="en">Autonomous operation</span></div>
+      </div>
+      <div class="trust-div"></div>
+      <div class="trust-item">
+        <div class="trust-num">30</div>
+        <div class="trust-label"><span class="es">Días para ver resultados</span><span class="en">Days to see results</span></div>
+      </div>
+      <div class="trust-div"></div>
+      <div class="trust-item">
+        <div class="trust-num">20<em>+</em></div>
+        <div class="trust-label"><span class="es">Sectores en atención</span><span class="en">Industries served</span></div>
+      </div>
+      <div class="trust-div"></div>
+      <div class="trust-item">
+        <div class="trust-num">∞</div>
+        <div class="trust-label"><span class="es">Posibilidades</span><span class="en">Possibilities</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="tc fade">
+    <div class="sec-tag"><span class="es">El problema</span><span class="en">The problem</span></div>
+    <h2 class="sec-h"><span class="es">Lo que te está costando <span>dinero hoy</span></span><span class="en">What's costing you <span>money today</span></span></h2>
+    <p class="sec-p"><span class="es">La mayoría de empresas pierde tiempo y dinero en procesos que la IA puede resolver automáticamente.</span><span class="en">Most businesses waste time and money on processes that AI can solve automatically.</span></p>
+  </div>
+  <div class="prob-grid fade">
+    <div class="prob-row">
+      <div class="prob-cell bad">
+        <div class="prob-head r">❌ <span class="es">Sin automatización</span><span class="en">Without automation</span></div>
+        <div class="prob-item"><span class="ic">😓</span><span class="es">Equipo respondiendo las mismas preguntas repetidas</span><span class="en">Team answering the same repeated questions</span></div>
+        <div class="prob-item"><span class="ic">⏰</span><span class="es">Procesos manuales que tardan horas</span><span class="en">Manual processes that take hours</span></div>
+        <div class="prob-item"><span class="ic">📉</span><span class="es">Clientes sin atención fuera del horario</span><span class="en">Customers unattended outside business hours</span></div>
+        <div class="prob-item"><span class="ic">💸</span><span class="es">Costos crecientes de nómina sin escalar ingresos</span><span class="en">Growing payroll costs without scaling revenue</span></div>
+        <div class="prob-item"><span class="ic">🚨</span><span class="es">Errores humanos en tareas repetitivas</span><span class="en">Human errors in repetitive tasks</span></div>
+      </div>
+      <div class="prob-cell good">
+        <div class="prob-head g">✅ <span class="es">Con NEXOAGENTIK</span><span class="en">With NEXOAGENTIK</span></div>
+        <div class="prob-item"><span class="ic">🤖</span><span class="es">Agente responde clientes 24/7 sin descanso</span><span class="en">Agent responds to clients 24/7 without rest</span></div>
+        <div class="prob-item"><span class="ic">⚡</span><span class="es">Procesos automáticos que toman segundos</span><span class="en">Automatic processes that take seconds</span></div>
+        <div class="prob-item"><span class="ic">📈</span><span class="es">Sin perder ventas por falta de atención</span><span class="en">No lost sales due to lack of attention</span></div>
+        <div class="prob-item"><span class="ic">💰</span><span class="es">Creces sin contratar más personal</span><span class="en">Grow without hiring more staff</span></div>
+        <div class="prob-item"><span class="ic">🎯</span><span class="es">Precisión perfecta en cada tarea automatizada</span><span class="en">Perfect precision on every automated task</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="fade">
+    <div class="sec-tag"><span class="es">Lo que hacemos</span><span class="en">What we do</span></div>
+    <h2 class="sec-h"><span class="es">Automatización <span>inteligente</span> a medida</span><span class="en">Custom <span>intelligent</span> automation</span></h2>
+    <p class="sec-p"><span class="es">Si es repetitivo, si consume tiempo, si necesita estar disponible 24/7 — nosotros lo automatizamos.</span><span class="en">If it's repetitive, time-consuming, or needs 24/7 availability — we automate it.</span></p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card fade"><div class="svc-ic">🤖</div><h3><span class="es">Agentes de IA a medida</span><span class="en">Custom AI Agents</span></h3><p><span class="es">Construimos agentes diseñados específicamente para tu negocio. No soluciones genéricas, sino inteligencia real aplicada a tus procesos.</span><span class="en">We build agents specifically designed for your business. Not generic solutions, but real intelligence applied to your processes.</span></p></div>
+    <div class="svc-card fade"><div class="svc-ic">⚡</div><h3><span class="es">Automatización de procesos</span><span class="en">Process Automation</span></h3><p><span class="es">Identificamos tus tareas más costosas y las convertimos en flujos automáticos que operan sin intervención humana día y noche.</span><span class="en">We identify your most costly tasks and turn them into automatic workflows that operate without human intervention day and night.</span></p></div>
+    <div class="svc-card fade"><div class="svc-ic">🔗</div><h3><span class="es">Integración de sistemas</span><span class="en">Systems Integration</span></h3><p><span class="es">Conectamos tus herramientas existentes con IA: WhatsApp, correo, CRM, ERP, calendarios — todo hablando entre sí automáticamente.</span><span class="en">We connect your existing tools with AI: WhatsApp, email, CRM, ERP, calendars — all talking to each other automatically.</span></p></div>
+    <div class="svc-card fade"><div class="svc-ic">📊</div><h3><span class="es">Dashboards de inteligencia</span><span class="en">Intelligence Dashboards</span></h3><p><span class="es">Transformamos tus datos en paneles de control en tiempo real que te dicen exactamente qué está pasando en tu negocio.</span><span class="en">We transform your data into real-time dashboards that tell you exactly what's happening in your business.</span></p></div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="tc fade">
+    <div class="sec-tag"><span class="es">Cómo trabajamos</span><span class="en">How we work</span></div>
+    <h2 class="sec-h"><span class="es">De cero a funcionando <span>en 30 días</span></span><span class="en">From zero to running <span>in 30 days</span></span></h2>
+    <p class="sec-p"><span class="es">Sin meses de implementación ni interrupciones. Tu negocio sigue operando mientras construimos tu agente.</span><span class="en">No months of implementation or disruptions. Your business keeps running while we build your agent.</span></p>
+  </div>
+  <div class="steps">
+    <div class="step fade"><div class="step-n">01</div><h3><span class="es">Diagnóstico</span><span class="en">Diagnosis</span></h3><p><span class="es">Analizamos tu negocio e identificamos los procesos con mayor potencial de automatización.</span><span class="en">We analyze your business and identify the processes with the greatest automation potential.</span></p></div>
+    <div class="step fade"><div class="step-n">02</div><h3><span class="es">Diseño</span><span class="en">Design</span></h3><p><span class="es">Diseñamos la arquitectura del agente y definimos exactamente cómo va a operar en tu negocio.</span><span class="en">We design the agent architecture and define exactly how it will operate in your business.</span></p></div>
+    <div class="step fade"><div class="step-n">03</div><h3><span class="es">Desarrollo</span><span class="en">Development</span></h3><p><span class="es">Construimos y probamos tu agente con tecnología de punta. Sin burocracia ni demoras innecesarias.</span><span class="en">We build and test your agent with cutting-edge technology. No bureaucracy or unnecessary delays.</span></p></div>
+    <div class="step fade"><div class="step-n">04</div><h3><span class="es">Operación 24/7</span><span class="en">24/7 Operation</span></h3><p><span class="es">Tu agente trabaja mientras tú duermes. Monitoreamos y optimizamos continuamente.</span><span class="en">Your agent works while you sleep. We continuously monitor and optimize.</span></p></div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos" style="background:var(--bg2)">
+  <div class="fade">
+    <div class="sec-tag"><span class="es">Portafolio</span><span class="en">Portfolio</span></div>
+    <h2 class="sec-h"><span class="es">Proyectos <span>desarrollados</span></span><span class="en">Developed <span>projects</span></span></h2>
+    <p class="sec-p"><span class="es">Soluciones reales para problemas reales. Cada proyecto es único y construido a medida para el cliente.</span><span class="en">Real solutions for real problems. Each project is unique and custom-built for the client.</span></p>
+  </div>
+  <div class="tabs fade">
+    <button class="tab on" onclick="filterTab(this,'todos')"><span class="es">Todos</span><span class="en">All</span></button>
+    <button class="tab" onclick="filterTab(this,'seguridad')"><span class="es">Seguridad</span><span class="en">Security</span></button>
+    <button class="tab" onclick="filterTab(this,'inmobiliario')"><span class="es">Inmobiliario</span><span class="en">Real Estate</span></button>
+    <button class="tab" onclick="filterTab(this,'finanzas')"><span class="es">Finanzas</span><span class="en">Finance</span></button>
+    <button class="tab" onclick="filterTab(this,'empresas')"><span class="es">Empresas</span><span class="en">Business</span></button>
+    <button class="tab" onclick="filterTab(this,'salud')"><span class="es">Salud</span><span class="en">Health</span></button>
+  </div>
+  <div class="proj-grid fade" id="proj-container">
+    <div class="proj" data-cat="seguridad"><div class="proj-sector"><span class="es">Seguridad</span><span class="en">Security</span></div><h3><span class="es">Sistema de seguridad IA para condominios</span><span class="en">AI Security System for Condos</span></h3><p><span class="es">Control de acceso inteligente con reconocimiento de placas, lectura de cédulas colombianas y monitoreo contextual 24/7.</span><span class="en">Intelligent access control with plate recognition, Colombian ID scanning and 24/7 contextual monitoring.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">Computer Vision</span><span class="tag">WhatsApp</span><span class="tag">LPR</span></div></div>
+    <div class="proj" data-cat="inmobiliario"><div class="proj-sector"><span class="es">Inmobiliario</span><span class="en">Real Estate</span></div><h3><span class="es">Agente Airbnb multiplataforma</span><span class="en">Multiplatform Airbnb Agent</span></h3><p><span class="es">Gestión autónoma de propiedades en Airbnb, Booking y VRBO: precios dinámicos, comunicación y limpieza.</span><span class="en">Autonomous property management on Airbnb, Booking and VRBO: dynamic pricing, communication and cleaning.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">PriceLabs</span><span class="tag">iCal</span><span class="tag">WhatsApp</span></div></div>
+    <div class="proj" data-cat="finanzas"><div class="proj-sector"><span class="es">Finanzas</span><span class="en">Finance</span></div><h3><span class="es">Bot de trading XAU/USD</span><span class="en">XAU/USD Trading Bot</span></h3><p><span class="es">Agente de trading automatizado para oro con estrategia SMC. Opera en MT5 de forma autónoma las 24 horas.</span><span class="en">Automated gold trading agent with SMC strategy. Operates on MT5 autonomously 24 hours a day.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">MT5</span><span class="tag">SMC</span><span class="tag">Automatización</span></div></div>
+    <div class="proj" data-cat="finanzas"><div class="proj-sector"><span class="es">Análisis deportivo</span><span class="en">Sports Analytics</span></div><h3><span class="es">Plataforma de análisis deportivo IA</span><span class="en">AI Sports Analytics Platform</span></h3><p><span class="es">Sistema de análisis estadístico que identifica oportunidades de valor en mercados deportivos usando modelos predictivos.</span><span class="en">Statistical analysis system that identifies value opportunities in sports markets using predictive models.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">Estadística</span><span class="tag">Predicción</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Atención al cliente</span><span class="en">Customer Service</span></div><h3><span class="es">Agente de atención al cliente 24/7</span><span class="en">24/7 Customer Service Agent</span></h3><p><span class="es">Atiende consultas, procesa solicitudes y escala casos complejos. Integrado con WhatsApp, Instagram y web.</span><span class="en">Handles queries, processes requests and escalates complex cases. Integrated with WhatsApp, Instagram and web.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">WhatsApp</span><span class="tag">NLP</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Comunicación</span><span class="en">Communication</span></div><h3><span class="es">Bot WhatsApp para negocios</span><span class="en">WhatsApp Business Bot</span></h3><p><span class="es">Automatización completa de WhatsApp: confirmaciones, recordatorios, cobros y seguimiento de clientes.</span><span class="en">Complete WhatsApp automation: confirmations, reminders, collections and client follow-up.</span></p><div class="proj-tags"><span class="tag">WhatsApp API</span><span class="tag">IA</span></div></div>
+    <div class="proj" data-cat="finanzas"><div class="proj-sector"><span class="es">Finanzas</span><span class="en">Finance</span></div><h3><span class="es">Automatización de facturación DIAN</span><span class="en">DIAN Billing Automation</span></h3><p><span class="es">Genera, envía y hace seguimiento de facturas electrónicas automáticamente integrado con la DIAN.</span><span class="en">Automatically generates, sends and tracks electronic invoices integrated with DIAN.</span></p><div class="proj-tags"><span class="tag">DIAN</span><span class="tag">IA</span><span class="tag">Colombia</span></div></div>
+    <div class="proj" data-cat="inmobiliario"><div class="proj-sector"><span class="es">Inmobiliario</span><span class="en">Real Estate</span></div><h3><span class="es">Agente de gestión de propiedades</span><span class="en">Property Management Agent</span></h3><p><span class="es">Gestión autónoma del ciclo de arrendamiento: publicación, candidatos, contratos y cobros.</span><span class="en">Autonomous management of the rental cycle: listing, candidates, contracts and collections.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">Automatización</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Analytics</span><span class="en">Analytics</span></div><h3><span class="es">Dashboard de métricas empresariales</span><span class="en">Business Metrics Dashboard</span></h3><p><span class="es">Panel en tiempo real que consolida ventas, marketing, operaciones y finanzas en un solo lugar.</span><span class="en">Real-time panel that consolidates sales, marketing, operations and finance in one place.</span></p><div class="proj-tags"><span class="tag">BI</span><span class="tag">API</span><span class="tag">Tiempo real</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">RRHH</span><span class="en">HR</span></div><h3><span class="es">Agente de reclutamiento RRHH</span><span class="en">HR Recruitment Agent</span></h3><p><span class="es">Publicación de vacantes, filtrado de hojas de vida, agendamiento de entrevistas y seguimiento automático.</span><span class="en">Job posting, resume screening, interview scheduling and automatic tracking.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">NLP</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Marketing</span><span class="en">Marketing</span></div><h3><span class="es">Automatización de redes sociales</span><span class="en">Social Media Automation</span></h3><p><span class="es">Genera, programa y publica en Instagram, Facebook y LinkedIn. Responde comentarios automáticamente.</span><span class="en">Generates, schedules and publishes on Instagram, Facebook and LinkedIn. Automatically responds to comments.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">Instagram</span><span class="tag">LinkedIn</span></div></div>
+    <div class="proj" data-cat="salud"><div class="proj-sector"><span class="es">Salud</span><span class="en">Health</span></div><h3><span class="es">Agente de reservas y citas médicas</span><span class="en">Medical Appointment Agent</span></h3><p><span class="es">Agendamiento inteligente integrado con WhatsApp. Confirma, recuerda y reagenda automáticamente.</span><span class="en">Smart scheduling integrated with WhatsApp. Automatically confirms, reminds and reschedules.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">WhatsApp</span><span class="tag">Calendar</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Retail</span><span class="en">Retail</span></div><h3><span class="es">Gestión de inventarios IA</span><span class="en">AI Inventory Management</span></h3><p><span class="es">Monitorea inventario, genera órdenes de compra automáticas y predice demanda antes de que haya quiebre de stock.</span><span class="en">Monitors inventory, generates automatic purchase orders and predicts demand before stock breaks occur.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">Predicción</span><span class="tag">ERP</span></div></div>
+    <div class="proj" data-cat="seguridad"><div class="proj-sector"><span class="es">Seguridad</span><span class="en">Security</span></div><h3><span class="es">Agente de detección de fraudes</span><span class="en">Fraud Detection Agent</span></h3><p><span class="es">Monitorea transacciones en tiempo real, detecta patrones anómalos y bloquea operaciones sospechosas.</span><span class="en">Monitors transactions in real time, detects anomalous patterns and blocks suspicious operations.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">ML</span><span class="tag">Seguridad</span></div></div>
+    <div class="proj" data-cat="salud"><div class="proj-sector"><span class="es">Salud</span><span class="en">Health</span></div><h3><span class="es">Agente de seguimiento de pacientes</span><span class="en">Patient Follow-up Agent</span></h3><p><span class="es">Contacta pacientes post-consulta, monitorea adherencia al tratamiento y alerta al médico ante cambios críticos.</span><span class="en">Contacts patients post-consultation, monitors treatment adherence and alerts doctors about critical changes.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">Salud</span><span class="tag">WhatsApp</span></div></div>
+    <div class="proj" data-cat="finanzas"><div class="proj-sector"><span class="es">Fintech</span><span class="en">Fintech</span></div><h3><span class="es">Agente de scoring crediticio</span><span class="en">Credit Scoring Agent</span></h3><p><span class="es">Evalúa solicitudes de crédito con IA, analiza historial financiero y genera recomendaciones automáticas.</span><span class="en">Evaluates credit applications with AI, analyzes financial history and generates automatic recommendations.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">ML</span><span class="tag">Finanzas</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">E-commerce</span><span class="en">E-commerce</span></div><h3><span class="es">Agente de recuperación de carritos</span><span class="en">Cart Recovery Agent</span></h3><p><span class="es">Detecta carritos abandonados y activa secuencias de recuperación por WhatsApp, email y SMS.</span><span class="en">Detects abandoned carts and activates recovery sequences via WhatsApp, email and SMS.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">WhatsApp</span><span class="tag">E-commerce</span></div></div>
+    <div class="proj" data-cat="seguridad"><div class="proj-sector"><span class="es">Seguridad vial</span><span class="en">Traffic Security</span></div><h3><span class="es">Agente de control perimetral</span><span class="en">Perimeter Control Agent</span></h3><p><span class="es">Monitorea perímetros con visión artificial, detecta intrusiones y activa protocolos de respuesta automáticos.</span><span class="en">Monitors perimeters with computer vision, detects intrusions and automatically activates response protocols.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">Computer Vision</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Legal</span><span class="en">Legal</span></div><h3><span class="es">Agente de revisión de contratos</span><span class="en">Contract Review Agent</span></h3><p><span class="es">Lee y analiza contratos automáticamente, identifica cláusulas de riesgo y genera resúmenes ejecutivos.</span><span class="en">Automatically reads and analyzes contracts, identifies risk clauses and generates executive summaries.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">Legal</span><span class="tag">NLP</span></div></div>
+    <div class="proj" data-cat="salud"><div class="proj-sector"><span class="es">Salud</span><span class="en">Health</span></div><h3><span class="es">Agente de triaje médico</span><span class="en">Medical Triage Agent</span></h3><p><span class="es">Pre-evalúa síntomas, prioriza urgencias y direcciona al especialista correcto automáticamente.</span><span class="en">Pre-evaluates symptoms, prioritizes urgencies and automatically directs to the right specialist.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">NLP</span><span class="tag">Salud</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Gobierno</span><span class="en">Government</span></div><h3><span class="es">Agente de PQRS automatizado</span><span class="en">Automated PQRS Agent</span></h3><p><span class="es">Recibe, clasifica y responde peticiones, quejas y reclamos dentro de los tiempos legales.</span><span class="en">Receives, classifies and responds to petitions, complaints and claims within legal timeframes.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">Sector público</span><span class="tag">Colombia</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Manufactura</span><span class="en">Manufacturing</span></div><h3><span class="es">Agente de mantenimiento predictivo</span><span class="en">Predictive Maintenance Agent</span></h3><p><span class="es">Analiza sensores industriales para predecir fallas de equipos antes de que ocurran.</span><span class="en">Analyzes industrial sensors to predict equipment failures before they occur.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">IoT</span><span class="tag">Predicción</span></div></div>
+    <div class="proj" data-cat="inmobiliario"><div class="proj-sector"><span class="es">Inmobiliario</span><span class="en">Real Estate</span></div><h3><span class="es">Agente de valoración de propiedades</span><span class="en">Property Valuation Agent</span></h3><p><span class="es">Estima el valor de propiedades usando datos del mercado, características del inmueble y tendencias.</span><span class="en">Estimates property values using market data, property characteristics and trends.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">ML</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Marketing</span><span class="en">Marketing</span></div><h3><span class="es">Agente de SEO y posicionamiento</span><span class="en">SEO & Positioning Agent</span></h3><p><span class="es">Audita tu sitio web, identifica oportunidades, genera contenido optimizado y reporta posicionamiento.</span><span class="en">Audits your website, identifies opportunities, generates optimized content and reports positioning.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">SEO</span></div></div>
+    <div class="proj" data-cat="finanzas"><div class="proj-sector"><span class="es">Contabilidad</span><span class="en">Accounting</span></div><h3><span class="es">Agente de conciliación bancaria</span><span class="en">Bank Reconciliation Agent</span></h3><p><span class="es">Automatiza la conciliación de extractos bancarios con registros contables, detectando diferencias en segundos.</span><span class="en">Automates bank statement reconciliation with accounting records, detecting discrepancies in seconds.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">Contabilidad</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Logística</span><span class="en">Logistics</span></div><h3><span class="es">Agente de control de flota</span><span class="en">Fleet Control Agent</span></h3><p><span class="es">Monitorea vehículos en tiempo real, optimiza rutas, controla combustible y genera reportes de productividad.</span><span class="en">Monitors vehicles in real time, optimizes routes, controls fuel and generates productivity reports.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">GPS</span><span class="tag">IoT</span></div></div>
+    <div class="proj" data-cat="salud"><div class="proj-sector"><span class="es">Farmacéutico</span><span class="en">Pharmaceutical</span></div><h3><span class="es">Agente de gestión de medicamentos</span><span class="en">Medication Management Agent</span></h3><p><span class="es">Recuerda tomas, detecta interacciones y facilita solicitudes de reposición automáticamente.</span><span class="en">Reminds medication intake, detects interactions and automatically facilitates refill requests.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">WhatsApp</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Retail</span><span class="en">Retail</span></div><h3><span class="es">Agente de pricing dinámico</span><span class="en">Dynamic Pricing Agent</span></h3><p><span class="es">Ajusta precios automáticamente según demanda, competencia y margen objetivo para maximizar ingresos.</span><span class="en">Automatically adjusts prices based on demand, competition and target margin to maximize revenue.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">ML</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Tecnología</span><span class="en">Technology</span></div><h3><span class="es">Agente de DevOps automatizado</span><span class="en">Automated DevOps Agent</span></h3><p><span class="es">Monitorea infraestructura, detecta anomalías, gestiona deployments y escala recursos automáticamente.</span><span class="en">Monitors infrastructure, detects anomalies, manages deployments and automatically scales resources.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">DevOps</span><span class="tag">Cloud</span></div></div>
+    <div class="proj" data-cat="inmobiliario"><div class="proj-sector"><span class="es">Inmobiliario</span><span class="en">Real Estate</span></div><h3><span class="es">Agente de administración de conjuntos</span><span class="en">HOA Management Agent</span></h3><p><span class="es">Gestiona cuotas, PQRs de residentes, mantenimientos y comunicados del conjunto automáticamente.</span><span class="en">Manages fees, resident PQRs, maintenance and complex communications automatically.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">WhatsApp</span><span class="tag">Colombia</span></div></div>
+    <div class="proj" data-cat="finanzas"><div class="proj-sector"><span class="es">Fintech KYC</span><span class="en">Fintech KYC</span></div><h3><span class="es">Agente de onboarding KYC</span><span class="en">KYC Onboarding Agent</span></h3><p><span class="es">Verifica identidad, valida documentos y aprueba cuentas automáticamente cumpliendo normativas.</span><span class="en">Verifies identity, validates documents and automatically approves accounts in regulatory compliance.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">Computer Vision</span><span class="tag">Compliance</span></div></div>
+    <div class="proj" data-cat="empresas"><div class="proj-sector"><span class="es">Gastronomía</span><span class="en">Food & Beverage</span></div><h3><span class="es">Agente de gestión de restaurante</span><span class="en">Restaurant Management Agent</span></h3><p><span class="es">Gestiona reservas, pedidos a domicilio, inventario de cocina y comunicación con clientes de forma autónoma.</span><span class="en">Manages reservations, delivery orders, kitchen inventory and client communication autonomously.</span></p><div class="proj-tags"><span class="tag">IA</span><span class="tag">WhatsApp</span></div></div>
+  </div>
+</section>
+
+<!-- SECTORES -->
+<section id="sectores">
+  <div class="tc fade">
+    <div class="sec-tag"><span class="es">Cobertura</span><span class="en">Coverage</span></div>
+    <h2 class="sec-h"><span class="es">20+ sectores <span>que atendemos</span></span><span class="en">20+ industries <span>we serve</span></span></h2>
+    <p class="sec-p"><span class="es">Si tu negocio tiene procesos repetitivos, NEXOAGENTIK puede automatizarlos — sin importar el sector.</span><span class="en">If your business has repetitive processes, NEXOAGENTIK can automate them — regardless of the industry.</span></p>
+  </div>
+  <div class="sec-grid">
+    <div class="sec-item fade"><div class="ic">🏘️</div><h4><span class="es">Condominios</span><span class="en">Condos</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🏠</div><h4><span class="es">Finca raíz</span><span class="en">Real Estate</span></h4></div>
+    <div class="sec-item fade"><div class="ic">💰</div><h4><span class="es">Finanzas</span><span class="en">Finance</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🏥</div><h4><span class="es">Salud</span><span class="en">Healthcare</span></h4></div>
+    <div class="sec-item fade"><div class="ic">⚖️</div><h4><span class="es">Legal</span><span class="en">Legal</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🛒</div><h4><span class="es">Retail</span><span class="en">Retail</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🏭</div><h4><span class="es">Logística</span><span class="en">Logistics</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🎓</div><h4><span class="es">Educación</span><span class="en">Education</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🏛️</div><h4><span class="es">Sector público</span><span class="en">Government</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🍽️</div><h4><span class="es">Restaurantes</span><span class="en">Restaurants</span></h4></div>
+    <div class="sec-item fade"><div class="ic">📡</div><h4><span class="es">Telecom</span><span class="en">Telecom</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🚀</div><h4><span class="es">Startups</span><span class="en">Startups</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🏗️</div><h4><span class="es">Construcción</span><span class="en">Construction</span></h4></div>
+    <div class="sec-item fade"><div class="ic">✈️</div><h4><span class="es">Turismo</span><span class="en">Tourism</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🚗</div><h4><span class="es">Automotriz</span><span class="en">Automotive</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🌾</div><h4><span class="es">Agro</span><span class="en">Agriculture</span></h4></div>
+    <div class="sec-item fade"><div class="ic">💊</div><h4><span class="es">Farmacéutico</span><span class="en">Pharma</span></h4></div>
+    <div class="sec-item fade"><div class="ic">📦</div><h4><span class="es">E-commerce</span><span class="en">E-commerce</span></h4></div>
+    <div class="sec-item fade"><div class="ic">⚡</div><h4><span class="es">Energía</span><span class="en">Energy</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🎯</div><h4><span class="es">Marketing</span><span class="en">Marketing</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🔐</div><h4><span class="es">Ciberseguridad</span><span class="en">Cybersecurity</span></h4></div>
+    <div class="sec-item fade"><div class="ic">🏦</div><h4><span class="es">Banca</span><span class="en">Banking</span></h4></div>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section id="porque" style="background:var(--bg2)">
+  <div class="fade">
+    <div class="sec-tag"><span class="es">Nuestra diferencia</span><span class="en">Our difference</span></div>
+    <h2 class="sec-h"><span class="es">Por qué elegir <span>NEXOAGENTIK</span></span><span class="en">Why choose <span>NEXOAGENTIK</span></span></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-visual fade">
+      <div class="metric"><div class="metric-l"><div class="metric-ic">🤖</div><div><div class="metric-name"><span class="es">Agentes activos</span><span class="en">Active agents</span></div><div class="metric-sub"><span class="es">Operando 24/7</span><span class="en">Operating 24/7</span></div></div></div><div class="metric-val">100+</div></div>
+      <div class="metric"><div class="metric-l"><div class="metric-ic">⚡</div><div><div class="metric-name"><span class="es">Tiempo de implementación</span><span class="en">Implementation time</span></div><div class="metric-sub"><span class="es">Promedio por proyecto</span><span class="en">Average per project</span></div></div></div><div class="metric-val g">30 <span style="font-size:13px;color:var(--gray2)"><span class="es">días</span><span class="en">days</span></span></div></div>
+      <div class="metric"><div class="metric-l"><div class="metric-ic">🌎</div><div><div class="metric-name"><span class="es">Sectores atendidos</span><span class="en">Industries served</span></div><div class="metric-sub"><span class="es">Colombia y Latam</span><span class="en">Colombia and Latam</span></div></div></div><div class="metric-val">20+</div></div>
+      <div class="metric"><div class="metric-l"><div class="metric-ic">🎯</div><div><div class="metric-name"><span class="es">Disponibilidad del sistema</span><span class="en">System availability</span></div><div class="metric-sub"><span class="es">Garantizada</span><span class="en">Guaranteed</span></div></div></div><div class="metric-val g">99%</div></div>
+    </div>
+    <div class="why-items fade">
+      <div class="why-item"><div class="why-chk">✓</div><div><h4><span class="es">Agentes reales, no demos</span><span class="en">Real agents, not demos</span></h4><p><span class="es">Construimos agentes que operan en producción desde el día 1. No prototipos, no presentaciones bonitas.</span><span class="en">We build agents that operate in production from day 1. Not prototypes, not pretty presentations.</span></p></div></div>
+      <div class="why-item"><div class="why-chk">✓</div><div><h4><span class="es">Tecnología de punta</span><span class="en">Cutting-edge technology</span></h4><p><span class="es">Usamos los modelos más avanzados del mundo: Claude, GPT-4 y más — al servicio de tu negocio.</span><span class="en">We use the world's most advanced models: Claude, GPT-4 and more — at the service of your business.</span></p></div></div>
+      <div class="why-item"><div class="why-chk">✓</div><div><h4><span class="es">Resultados en 30 días</span><span class="en">Results in 30 days</span></h4><p><span class="es">Tu agente está operando en máximo 30 días. Sin meses de espera ni procesos burocráticos.</span><span class="en">Your agent is operating within 30 days. No months of waiting or bureaucratic processes.</span></p></div></div>
+      <div class="why-item"><div class="why-chk">✓</div><div><h4><span class="es">Especializados en Colombia</span><span class="en">Specialized in Colombia</span></h4><p><span class="es">Integramos con DIAN, WhatsApp colombiano, regulaciones locales y entidades del mercado colombiano.</span><span class="en">We integrate with DIAN, Colombian WhatsApp, local regulations and Colombian market entities.</span></p></div></div>
+      <div class="why-item"><div class="why-chk">✓</div><div><h4><span class="es">Soporte continuo incluido</span><span class="en">Continuous support included</span></h4><p><span class="es">No desaparecemos al entregar. Monitoreamos, optimizamos y mejoramos tu agente continuamente.</span><span class="en">We don't disappear after delivery. We continuously monitor, optimize and improve your agent.</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-box fade">
+    <h2><span class="es">¿Listo para automatizar<br>tu negocio con <span style="color:var(--blue2)">Inteligencia Artificial</span>?</span><span class="en">Ready to automate<br>your business with <span style="color:var(--blue2)">Artificial Intelligence</span>?</span></h2>
+    <p><span class="es">Agenda una llamada gratuita de 30 minutos. Sin compromisos. Te decimos exactamente qué podemos hacer por tu empresa.</span><span class="en">Schedule a free 30-minute call. No commitments. We'll tell you exactly what we can do for your business.</span></p>
+    <div class="cta-btns">
+      <a href="https://wa.me/573004305720?text=Hola%20NEXOAGENTIK%2C%20quiero%20automatizar%20mi%20negocio" class="btn-wa" target="_blank">💬 WhatsApp</a>
+      <a href="#contacto" class="btn-b"><span class="es">Enviar mensaje</span><span class="en">Send message</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="fade">
+    <div class="sec-tag"><span class="es">Contacto</span><span class="en">Contact</span></div>
+    <h2 class="sec-h"><span class="es">Hablemos de tu <span>proyecto</span></span><span class="en">Let's talk about your <span>project</span></span></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-items fade">
+      <div class="c-item"><div class="c-ic">📧</div><div><h4>Email</h4><a href="mailto:hola@nexoagentik.com">hola@nexoagentik.com</a></div></div>
+      <div class="c-item"><div class="c-ic">💬</div><div><h4>WhatsApp</h4><a href="https://wa.me/573004305720" target="_blank">+57 300 430 5720</a></div></div>
+      <div class="c-item"><div class="c-ic">📍</div><div><h4><span class="es">Ubicación</span><span class="en">Location</span></h4><p>Colombia · Latam</p></div></div>
+      <div class="c-item"><div class="c-ic">🕐</div><div><h4><span class="es">Respuesta</span><span class="en">Response</span></h4><p><span class="es">Menos de 2 horas en horario hábil</span><span class="en">Less than 2 hours during business hours</span></p></div></div>
+    </div>
+    <div class="form fade">
+      <div class="form-row">
+        <div><label><span class="es">Nombre</span><span class="en">Name</span></label><input type="text" placeholder="Tu nombre"></div>
+        <div><label>Email</label><input type="email" placeholder="tu@empresa.com"></div>
+      </div>
+      <div><label><span class="es">Empresa</span><span class="en">Company</span></label><input type="text" placeholder="Mi Empresa S.A.S."></div>
+      <div>
+        <label><span class="es">¿Qué proceso quieres automatizar?</span><span class="en">What process do you want to automate?</span></label>
+        <select>
+          <option value=""><span class="es">Selecciona...</span><span class="en">Select...</span></option>
+          <option>Atención al cliente</option>
+          <option>Seguridad y accesos</option>
+          <option>Gestión inmobiliaria</option>
+          <option>Facturación y finanzas</option>
+          <option>Redes sociales</option>
+          <option>Salud y citas médicas</option>
+          <option>Otro proceso</option>
+        </select>
+      </div>
+      <div><label><span class="es">Cuéntanos</span><span class="en">Tell us</span></label><textarea placeholder="Describe tu negocio y el proceso que quieres automatizar..."></textarea></div>
+      <button class="submit" onclick="send()"><span class="es">Enviar mensaje →</span><span class="en">Send message →</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">NEXO<em>agentik</em>.com</div>
+  <p>© 2026 NEXOAGENTIK · <span class="es">Todos los derechos reservados</span><span class="en">All rights reserved</span></p>
+  <div class="f-links">
+    <a href="#servicios"><span class="es">Servicios</span><span class="en">Services</span></a>
+    <a href="#proyectos"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+    <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+  </div>
+</footer>
+
+<script>
+function setLang(l){
+  document.body.classList.toggle('en',l==='en');
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('on'));
+  document.querySelector(`.lang button[onclick="setLang('${l}')"]`).classList.add('on');
+}
+
+function filterTab(btn,cat){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.proj').forEach(p=>{
+    if(cat==='todos'||p.dataset.cat===cat){p.classList.remove('hidden')}
+    else{p.classList.add('hidden')}
+  });
+}
+
+function send(){
+  const en=document.body.classList.contains('en');
+  alert(en?'✓ Message sent! We\'ll contact you within 2 hours.':'✓ ¡Mensaje enviado! Te contactamos en menos de 2 horas.');
+}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting)setTimeout(()=>e.target.classList.add('in'),i*60);
+  });
+},{threshold:0.1});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
